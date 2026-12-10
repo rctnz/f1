@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Season from "@/components/Season";
 import Calendar from "@/components/Calendar";
-import Breakdown from "@/components/Breakdown";
 import Lightbox from "@/components/Lightbox";
 import Stage from "@/components/stage/Stage";
 import Handover from "@/components/Handover";
@@ -14,7 +13,7 @@ import DriverTags from "@/components/DriverTags";
 import Footer from "@/components/Footer";
 import ProgressBar from "@/components/ProgressBar";
 import SmoothScroll from "@/components/SmoothScroll";
-import { BASE, CAR_PARTS, DRIVERS, ROUNDS } from "@/lib/data";
+import { BASE, DRIVERS, ROUNDS } from "@/lib/data";
 
 const EXT = ["jpg", "jpeg", "png", "webp"];
 
@@ -37,7 +36,7 @@ function findMore(id: string): string[] {
 }
 
 export default function Page() {
-  const ids = ["cover", ...ROUNDS.map((r) => `week-${r.nn}`), ...DRIVERS.map((d) => `driver-${d.no}`)];
+  const ids = [...ROUNDS.map((r) => `week-${r.nn}`), ...DRIVERS.map((d) => `driver-${d.no}`)];
   const photos = Object.fromEntries(ids.map((id) => [id, findPhoto(id)]));
   const more = Object.fromEntries(ROUNDS.map((r) => [`week-${r.nn}`, findMore(`week-${r.nn}`)]));
 
@@ -56,16 +55,8 @@ export default function Page() {
         <Header />
       </Hero>
       <main id="main">
-        <Season cover={photos.cover} />
+        <Season />
         <Calendar photos={photos} />
-        <Breakdown
-          id="machine"
-          kicker={["A10", "EXPLODED VIEW"]}
-          title="ผ่ารถ A10"
-          intro="หกชิ้นส่วน จับคู่กับหกสนามที่เรียน เลื่อนเพื่ออ่านทีละชิ้น กดที่ป้ายเพื่อไปยังสนามนั้น"
-          parts={CAR_PARTS}
-          still={{ file: "car-apart.webp", width: 1280, height: 867 }}
-        />
         <Handover from="poster" to="tele" clear />
         <TimingSheet />
         <Handover from="tele" to="poster" />
