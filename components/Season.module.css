@@ -5,6 +5,13 @@
   background: var(--p-bg);
   padding-block: clamp(64px, 9vw, 140px);
 }
+/* with motion the section is one screen: it pins while the camera laps the car */
+:global(html.motion) .season { min-height: 100svh; display: flex; align-items: flex-start; padding-block: clamp(40px, 7svh, 72px); }
+/* with the 3D stage the section is clear: the car and the photo wall behind it (app/page.tsx) show through */
+:global(html[data-stage="on"]) .season { background: transparent; isolation: auto; overflow: visible; }
+:global(html[data-stage="on"]) .backdrop { display: none; }
+
+/* no stage: the same photos as the section's own backdrop */
 .backdrop, .backdrop img, .backdrop::after {
   position: absolute;
   inset: 0;
@@ -17,13 +24,9 @@
   content: "";
   background: linear-gradient(105deg, var(--p-bg) 4%, rgb(18 20 24 / 90%) 30%, rgb(18 20 24 / 12%) 90%);
 }
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 96px);
-}
-.copy { container-type: inline-size; }
+
+.layout { width: min(100% - 2 * var(--gutter), var(--maxw)); }
+.copy { container-type: inline-size; max-width: 36rem; }
 .title { font: italic 900 clamp(2.4rem, 13.4cqi, 6rem)/.96 var(--font-poster); text-transform: uppercase; letter-spacing: -.035em; }
 .title > span:not(:global(.sr)) { display: block; }
 .title .course {
@@ -38,39 +41,17 @@
   background: var(--p-red-fill);
   clip-path: polygon(1% 0, 100% 0, 97% 100%, 0 100%);
 }
-.notes { max-width: 55ch; margin-top: clamp(24px, 3vw, 44px); }
+.notes { max-width: 55ch; margin-top: clamp(20px, 3vw, 40px); }
 .notes p { line-height: 1.7; }
 .notes p + p { margin-top: .55rem; }
 .notes p:first-child { font-size: 1.12rem; font-weight: 650; }
-.gallery { border-top: 2px solid var(--p-frame); }
-.selector { display: flex; gap: 2px; background: var(--chip-bg); }
-.selector button {
-  min-height: 44px;
-  padding: 6px 15px;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  background: transparent;
-  color: var(--p-muted);
-  font: 600 .9rem/1 var(--font-mono);
-  cursor: pointer;
-}
-.selector button[aria-pressed="true"] { border-color: var(--p-red); color: white; background: var(--p-wash); }
-.selector button:hover { color: white; }
-.selector button:focus-visible { outline-offset: -4px; }
-.frame { overflow: hidden; aspect-ratio: 3/2; background: var(--p-wash); }
-.frame img { width: 100%; height: 100%; object-fit: cover; }
-.caption {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
-  padding: 14px 16px; border-bottom: 1px solid var(--p-line); background: var(--chip-bg);
-}
-.caption strong { font-weight: 650; }
-.caption a { font-size: .88rem; white-space: nowrap; text-underline-offset: 4px; }
-.caption a span { margin-left: .25em; color: var(--p-red); }
-@media (prefers-reduced-motion: no-preference) {
-  .frame img { animation: develop 380ms var(--ease) both; }
-  @keyframes develop { from { opacity: .7; transform: scale(1.035); } to { opacity: 1; transform: scale(1); } }
+
+/* wide, with the stage: the words keep the left, the car laps on the right */
+@media (min-width: 1024px) {
+  :global(html.motion) .season { align-items: center; }
+  :global(html[data-stage="on"]) .copy { width: 38%; max-width: 28rem; }
 }
 @media (max-width: 760px) {
-  .layout { grid-template-columns: 1fr; gap: 32px; }
   .backdrop::after { background: linear-gradient(180deg, rgb(18 20 24 / 93%), rgb(18 20 24 / 80%) 55%, rgb(18 20 24 / 14%)); }
+  .notes p { font-size: .95rem; line-height: 1.6; }
 }

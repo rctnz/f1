@@ -49,6 +49,13 @@ export default function Page() {
         เครื่องนี้ปิดเอฟเฟกต์ภาพเคลื่อนไหวไว้ เว็บจึงแสดงแบบนิ่ง ไม่มีรถ 3D ถ้าอยากเห็นแบบเต็ม เปิดที่ Settings ของ Windows &gt; Accessibility &gt; Visual effects
         &gt; Animation effects แล้วโหลดหน้านี้ใหม่
       </p>
+      {/* the wall of class photos the car runs past in the About section: under the 3D canvas, shown only while that section is on screen */}
+      <div className="aboutWall" data-about-wall aria-hidden="true">
+        <picture>
+          <source media="(max-width: 760px)" srcSet={`${BASE}/photos/about-tall.webp`} />
+          <img src={`${BASE}/photos/about-wide.webp`} alt="" loading="lazy" decoding="async" />
+        </picture>
+      </div>
       <Stage />
       <ProgressBar />
       <Hero>
