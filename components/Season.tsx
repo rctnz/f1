@@ -55,7 +55,9 @@ export default function Season() {
 
         // the photo wall shows only inside this section's box
         const wall = document.querySelector<HTMLElement>("[data-about-wall]");
+        const pic = wall?.querySelector<HTMLElement>("picture") ?? null;
         let shown = false;
+        let at = "";
         const follow = () => {
           if (!wall) return;
           const r = root.getBoundingClientRect();
@@ -68,12 +70,17 @@ export default function Season() {
           shown = true;
           wall.style.visibility = "visible";
           wall.style.clipPath = `inset(${Math.max(0, r.top).toFixed(1)}px 0 ${Math.max(0, h - r.bottom).toFixed(1)}px 0)`;
+          // depth: the wall is far behind the road, so it slides the same way but much slower as the car runs
+          const run = stage.chase * 0.3 + stage.orbit * 0.55 + stage.away * 0.15;
+          const to = `translate3d(${((0.5 - run) * 26).toFixed(2)}vw, ${((0.5 - run) * 5).toFixed(2)}vh, 0)`;
+          if (pic && to !== at) pic.style.transform = at = to;
         };
         gsap.ticker.add(follow);
 
         return () => {
           gsap.ticker.remove(follow);
           wall?.removeAttribute("style");
+          pic?.removeAttribute("style");
           stage.chase = stage.orbit = stage.away = 0;
         };
       });

@@ -117,6 +117,8 @@ img[data-zoom]:focus-visible { outline: 3px solid var(--p-yellow); outline-offse
 /* About: every class photo as one wall, fixed under the 3D canvas; Season.tsx clips it to that section and shows it */
 .aboutWall { display: none; }
 html[data-stage="on"] .aboutWall { display: block; position: fixed; left: 0; top: 0; z-index: 0; width: 100%; height: 100lvh; visibility: hidden; pointer-events: none; background: var(--p-bg); }
+/* wider than the screen: Season.tsx slides it sideways as the car runs */
+.aboutWall picture { position: absolute; inset: -5vh -15vw; display: block; will-change: transform; }
 .aboutWall img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; filter: saturate(0.8); }
 .aboutWall::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--p-bg) 6%, rgb(18 20 24 / 92%) 34%, rgb(18 20 24 / 22%) 60%, rgb(18 20 24 / 35%)); }
 @media (max-width: 1023.98px) {
