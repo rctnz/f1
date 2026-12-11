@@ -169,7 +169,7 @@ export default function Hero({ children }: { children: ReactNode }) {
         <div className={`wrap ${s.inner}`} data-inner>
           <p className="tag" data-fade data-float>
             <span>
-              <span>SEASON 2026 · 16 ROUNDS</span>
+              <span>SEASON 2026 | 16 ROUNDS</span>
             </span>
           </p>
 

@@ -41,7 +41,7 @@ export default function Footer() {
         </h2>
         <div className={s.row}>
           <p>
-            <strong>A10 / CPE102</strong> · <span className={s.nw}>มจธ. (KMUTT)</span> · <span className={s.nw}>SEASON 2026</span>
+            <strong>A10 / CPE102</strong> | <span className={s.nw}>มจธ. (KMUTT)</span> | <span className={s.nw}>SEASON 2026</span>
           </p>
           <a className={s.top} href="#top">
             กลับขึ้นด้านบน

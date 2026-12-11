@@ -5,6 +5,8 @@
 /* roll call: with the 3D stage the first screen is clear, the wheel on the right and one driver at a time on the left */
 .roll { display: none; }
 :global(html[data-stage="on"]) .drivers { background: transparent; }
+/* the wheel rides up the right-hand side, so the line under the heading stays on the left, clear of it */
+:global(html[data-stage="on"]) .call header { flex-direction: column; align-items: flex-start; }
 :global(html.motion[data-stage="on"]) .call { min-height: 100svh; display: flex; flex-direction: column; }
 :global(html.motion[data-stage="on"]) .roll { display: block; position: relative; flex: 1; }
 :global(html.motion[data-stage="on"]) .list { border-top: 6px solid var(--p-ink); padding-top: clamp(40px, 5vw, 72px); }
@@ -72,9 +74,10 @@
   -webkit-mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
   mask-image: linear-gradient(90deg, transparent 25%, #000 100%);
 }
-.text { position: relative; align-self: stretch; display: flex; flex-direction: column; padding: 16px 0 16px 16px; min-width: 0; }
+.text { position: relative; align-self: stretch; display: flex; flex-direction: column; padding: 16px 0 16px 16px; min-width: 0; container-type: inline-size; }
 .first { font: 500 1.2rem/1.15 var(--font-tele); }
-.last { font: italic 800 1.5rem/1.15 var(--font-poster); overflow-wrap: anywhere; }
+/* surnames stay on one line: the size follows the width of the text column, the same on every card */
+.last { font: italic 800 1.5rem/1.15 var(--font-poster); font-size: min(1.5rem, 16.6cqi); white-space: nowrap; }
 .team { font: 600 0.85rem/1.3 var(--font-tele); margin-top: 6px; }
 .id { font: 600 0.85rem/1.3 var(--font-mono); font-variant-numeric: tabular-nums; }
 .num {
@@ -101,6 +104,17 @@
   background: #c1121f; color: #fff;
   font: italic 800 0.82rem/1.2 var(--font-poster); padding: 12px 16px;
   border-top: 3px solid #111111;
+}
+
+/* wide screens: the portrait stands beside the number and name, so it can be tall without reaching the heading */
+@media (min-width: 768px) {
+  .who:has(.face) { grid-template-columns: auto auto; grid-template-rows: 1fr auto auto; column-gap: 24px; }
+  .who .face { grid-column: 1; grid-row: 1 / span 3; align-self: end; width: min(16vw, 36svh); margin-bottom: 0; }
+  .who:has(.face) > p { grid-column: 2; }
+  .right .face { grid-column: 2; }
+  .right:has(.face) > p { grid-column: 1; }
+  .who:has(.face) .no { align-self: end; font-size: clamp(5rem, min(11vw, 24svh), 12rem); }
+  .who:has(.face) .name { max-width: 9em; font-size: clamp(1.4rem, 2vw, 2.1rem); }
 }
 
 @media (max-width: 767.98px) {

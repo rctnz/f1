@@ -123,7 +123,7 @@ export default function TimingSheet() {
         <div className={s.bar}>
           <h2 className={s.title} id="tim-title">
             TIMING SHEET
-            <small>ผลทุกรอบของทีม A10 · CPE102</small>
+            <small>ผลทุกรอบของทีม A10 | CPE102</small>
           </h2>
           <div className={s.meter}>
             <p className={s.lap}>
@@ -143,8 +143,8 @@ export default function TimingSheet() {
               ))}
             </div>
             <p className={s.ends} aria-hidden="true">
-              <span>R01 · {ROUNDS[0].date}</span>
-              <span>R16 · {ROUNDS[15].date}</span>
+              <span>R01 | {ROUNDS[0].date}</span>
+              <span>R16 | {ROUNDS[15].date}</span>
             </p>
           </div>
         </div>

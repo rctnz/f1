@@ -14,8 +14,8 @@ const SWING = [-5, 4, -3, 5];
 const LIVERY: Record<string, [string, string, string]> = {
   "25": ["#6e0a12", "#c1121f", "#ffffff"],
   "33": ["#b08c00", "#ffd60a", "#111111"],
-  "40": ["#2b2f35", "#686e77", "#ffffff"],
-  "41": ["#053f30", "#0f9f74", "#ffffff"],
+  "40": ["#053f30", "#0f9f74", "#ffffff"],
+  "41": ["#081a4f", "#1d4ed8", "#ffffff"],
 };
 
 /**
@@ -142,7 +142,7 @@ export default function DriverTags({ photos }: { photos: Record<string, string |
               />
               <p className={s.no}>{d.no}</p>
               <p className={s.name}>
-                {d.first} {d.last}
+                {d.first} <span style={{ whiteSpace: "nowrap" }}>{d.last}</span>
               </p>
               <p className={s.en}>
                 {d.firstEn} {d.lastEn}
@@ -201,7 +201,7 @@ export default function DriverTags({ photos }: { photos: Record<string, string |
                         />
                       </div>
                       <p className={s.bar}>
-                        <span>CPE102 · KMUTT</span>
+                        <span>CPE102 | KMUTT</span>
                         <span>SEASON 2026</span>
                       </p>
                     </article>

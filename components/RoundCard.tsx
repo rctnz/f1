@@ -3,6 +3,10 @@ import { PHOTO_CAPTIONS, titleOf, type Round } from "@/lib/data";
 import PhotoSlot from "./PhotoSlot";
 import s from "./Rounds.module.css";
 
+/** **คำ** ในบันทึกของ lib/data.ts จะแสดงเป็นคำเน้น */
+const mark = (text: string) =>
+  text.split("**").map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : t));
+
 export default function RoundCard({
   r,
   photo,
@@ -29,7 +33,7 @@ export default function RoundCard({
           <p className="tag">
             <span>
               <span>
-                ROUND {r.nn} · {r.date}
+                ROUND {r.nn} | {r.date}
               </span>
             </span>
           </p>
@@ -62,10 +66,10 @@ export default function RoundCard({
           ) : (
             r.notes.map((b, i) =>
               typeof b === "string" ? (
-                <p key={i}>{b}</p>
+                <p key={i}>{mark(b)}</p>
               ) : (
                 <div key={i}>
-                  <p>{b.lead}</p>
+                  <p>{mark(b.lead)}</p>
                   <ol>
                     {b.list.map((x) => (
                       <li key={x}>{x}</li>
