@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import { PHOTO_CAPTIONS, titleOf, type Round } from "@/lib/data";
+import { BASE, FINAL_LINKS, PHOTO_CAPTIONS, titleOf, type Round } from "@/lib/data";
 import PhotoSlot from "./PhotoSlot";
 import s from "./Rounds.module.css";
 
@@ -80,14 +80,36 @@ export default function RoundCard({
             )
           )}
         </div>
-        <PhotoSlot
-          className={s.photo}
-          id={`week-${r.nn}`}
-          src={photo}
-          label={`WEEK ${r.nn}`}
-          alt={`รูปกิจกรรม ROUND ${r.nn}: ${titleOf(r)}`}
-          shape="week"
-        />
+        <div className={s.photo}>
+          <PhotoSlot
+            id={`week-${r.nn}`}
+            src={photo}
+            label={`WEEK ${r.nn}`}
+            alt={`รูปกิจกรรม ROUND ${r.nn}: ${titleOf(r)}`}
+            shape="week"
+          />
+          {r.n === 16 && (
+            <ul className={s.links}>
+              {FINAL_LINKS.map((l) => (
+                <li key={l.label}>
+                  {/* no address yet: an <a> without href, shown but not clickable */}
+                  <a
+                    className={s.link}
+                    href={l.href || undefined}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ backgroundImage: `url(${BASE}${l.image})`, backgroundPosition: l.focus }}
+                  >
+                    <span className={s.linkIn}>
+                      <b>{l.label}</b>
+                      <small>{l.note}</small>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         {more.length > 0 && (
           <ul className={s.more} data-n={more.length}>
             {more.map((src, i) => (

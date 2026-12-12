@@ -127,7 +127,6 @@ export default function DriverTags({ photos }: { photos: Record<string, string |
         <div className={`wrap ${s.roll}`} data-roll>
           <div className={s.who} data-who>
             <p className={s.no}>A10</p>
-            <p className={s.name}>นักขับ 4 คน</p>
             <p className={s.en}>CPE102 / KMUTT</p>
           </div>
           {DRIVERS.map((d, i) => (
