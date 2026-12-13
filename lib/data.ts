@@ -141,7 +141,7 @@ export const DRIVERS: Driver[] = [
   ['69070501025', 'นิมมิดา', 'รุณจักร', 'NIMMIDA', 'ROONNAJUK'],
   ['69070501033', 'รชต', 'นกประเสริฐ', 'RACHATA', 'NOKPRASERT'],
   ['69070501040', 'ศุภิสรา', 'ชูพรรคพานิช', 'SUPHISARA', 'CHOOPHAKPANICH'],
-  ['69070501041', 'เศรษฐ์ศรุต', 'กตคุณไพศาล', 'SETSRUTT', 'KOTTAKUNPAISARN'],
+  ['69070501041', 'เศรษฐ์ศรุต', 'กตคุณไพศาล', 'SETSARUTH', 'KATAKHUNPAISARN'],
 ].map(([id, first, last, firstEn, lastEn]) => ({
   id, first, last, firstEn, lastEn, no: id.slice(-2), color: DRIVER_COLOR[id.slice(-2)], photo: `/photos/driver-${id.slice(-2)}.jpg`,
 }));
