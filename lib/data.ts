@@ -154,7 +154,7 @@ export const COVER_PHOTO = '/photos/cover.jpg';
 /** ปุ่มใต้ภาพ Week 16: วางลิงก์ใน href (ว่างอยู่ = ปุ่มยังกดไม่ได้); focus = ส่วนของภาพที่ใช้เป็นพื้นหลังปุ่ม */
 export const FINAL_LINKS = [
   { label: 'Notion', note: 'Action Plan', href: 'https://app.notion.com/p/A10-CtrlAltDefeat-Action-Plan-3fb567135e4a8169845fff52465a8029?source=copy_link', image: '/photos/week-16.webp', focus: '62% 82%' },
-  { label: 'Poster', note: 'Presentation', href: '', image: '/photos/week-16.webp', focus: '30% 22%' },
+  { label: 'Poster', note: 'Presentation', href: 'https://drive.google.com/file/d/1eryLJXrJ8utN-F56uw6oNdiwjaUStijZ/view?usp=sharing', image: '/photos/week-16.webp', focus: '30% 22%' },
 ];
 export const titleOf = (r: Round) => r.title ?? 'ใส่หัวข้อ';
 
